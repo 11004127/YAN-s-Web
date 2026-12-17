@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#FFFFFF">
+<title>部落格 — YunYan Xu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../main.css">
+<link rel="alternate" hreflang="en" href="../blog.html">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ NAVIGATION ============ -->
+<!-- 💡 注意這裡加上了 nav-inner，確保內頁的導覽列預設就是白底深色字 -->
+<nav class="nav nav-inner" id="main-nav">
+  <a href="index.html" class="nav-logo">YunYan Xu</a>
+  <ul class="nav-links">
+    <li><a href="about.html">關於我</a></li>
+    <li><a href="projects.html">專案</a></li>
+    <li><a href="photography.html">攝影</a></li>
+    <li><a href="illustration.html">插畫</a></li>
+    <li><a href="blog.html">部落格</a></li>
+    <li><a href="books.html">書櫃</a></li>
+  </ul>
+  <div class="lang-switch"><a href="../blog.html" lang="en" hreflang="en">EN</a><i>/</i><span aria-current="true">中</span></div>
+  <button class="nav-toggle" id="nav-toggle" aria-label="開啟選單" aria-expanded="false">
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+  </button>
+</nav>
+
+<!-- ============ MOBILE DRAWER ============ -->
+<div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+  <ul class="drawer-links">
+    <li><a href="about.html">關於我</a></li>
+    <li><a href="projects.html">專案</a></li>
+    <li><a href="photography.html">攝影</a></li>
+    <li><a href="illustration.html">插畫</a></li>
+    <li><a href="blog.html">部落格</a></li>
+    <li><a href="books.html">書櫃</a></li>
+  </ul>
+</div>
+<div class="nav-overlay" id="nav-overlay"></div>
+
+<!-- 💡 這一頁的橫幅：換掉 header-blog.jpg 就可以 -->
+<figure class="page-banner"><div class="page-banner-in"><img src="../header-blog.jpg" alt=""></div></figure>
+
+<header class="page-header" data-n="05" data-v="寫給自己">
+  <div class="container">
+    <p class="eyebrow">Collection No. 05</p>
+    <h1>部落格</h1>
+    <p class="lede">這裡不是作品集，比較像是情緒板的內頁：影響這個網站一切的顏色、參考，以及一些小小的想法。</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <section style="padding-top: 2rem;">
+    <p class="eyebrow">我常回頭用的配色</p>
+    <div class="swatch-row">
+      <div class="swatch"><div class="chip" style="background:#0032A0;"></div><span class="label">#0032A0</span></div>
+      <div class="swatch"><div class="chip" style="background:#14140F;"></div><span class="label">#14140F</span></div>
+      <div class="swatch"><div class="chip" style="background:#FAFAF6; border-color:#DEDED2;"></div><span class="label">#FAFAF6</span></div>
+      <div class="swatch"><div class="chip" style="background:#EFE4CB;"></div><span class="label">#EFE4CB</span></div>
+      <div class="swatch"><div class="chip" style="background:#8B8B7A;"></div><span class="label">#8B8B7A</span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">參考</p>
+    <div class="mood-grid">
+      <article class="index-card">
+        <span class="archive-no">Ref. 01</span>
+        <div class="thumb" style="--ar:4/5;"><span>參考圖片</span></div>
+        <h3 style="font-size:0.95rem;">參考名稱</h3>
+        <p class="desc" style="font-size:0.82rem;">為什麼印象深刻 — 一位攝影師、一套字體、一棟建築。</p>
+      </article>
+      <article class="index-card">
+        <span class="archive-no">Ref. 02</span>
+        <div class="thumb" style="--ar:1/1;"><span>參考圖片</span></div>
+        <h3 style="font-size:0.95rem;">參考名稱</h3>
+        <p class="desc" style="font-size:0.82rem;">簡短記下它教會你的事。</p>
+      </article>
+      <article class="index-card">
+        <span class="archive-no">Ref. 03</span>
+        <div class="thumb" style="--ar:4/5;"><span>參考圖片</span></div>
+        <h3 style="font-size:0.95rem;">參考名稱</h3>
+        <p class="desc" style="font-size:0.82rem;">簡短記下它教會你的事。</p>
+      </article>
+      <article class="index-card">
+        <span class="archive-no">Ref. 04</span>
+        <div class="thumb" style="--ar:1/1;"><span>參考圖片</span></div>
+        <h3 style="font-size:0.95rem;">參考名稱</h3>
+        <p class="desc" style="font-size:0.82rem;">簡短記下它教會你的事。</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">小小的想法</p>
+    <ul class="notes-list">
+      <li>想讓人慢慢讀的文字，就用襯線字。</li>
+      <li>一個鮮明的顏色，其他地方都保持安靜。</li>
+      <li>把這裡換成你對設計或任何事情的真實想法。</li>
+      <li>比起漸層，永遠更喜歡顆粒感。</li>
+    </ul>
+  </section>
+
+</div>
+
+<footer class="site-footer section-brown">
+  <div class="container">
+    <p>© 2026 YunYan Xu</p>
+    <div class="footer-links">
+      <a href="mailto:you@example.com">電子郵件</a>
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+</body>
+</html>

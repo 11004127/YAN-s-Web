@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#FFFFFF">
+<title>專案 — YunYan Xu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../main.css">
+<link rel="alternate" hreflang="en" href="../projects.html">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ NAVIGATION ============ -->
+<!-- 💡 注意這裡加上了 nav-inner，確保內頁的導覽列預設就是白底深色字 -->
+<nav class="nav nav-inner" id="main-nav">
+  <a href="index.html" class="nav-logo">YunYan Xu</a>
+  <ul class="nav-links">
+    <li><a href="about.html">關於我</a></li>
+    <li><a href="projects.html">專案</a></li>
+    <li><a href="photography.html">攝影</a></li>
+    <li><a href="illustration.html">插畫</a></li>
+    <li><a href="blog.html">部落格</a></li>
+    <li><a href="books.html">書櫃</a></li>
+  </ul>
+  <div class="lang-switch"><a href="../projects.html" lang="en" hreflang="en">EN</a><i>/</i><span aria-current="true">中</span></div>
+  <button class="nav-toggle" id="nav-toggle" aria-label="開啟選單" aria-expanded="false">
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+  </button>
+</nav>
+
+<!-- ============ MOBILE DRAWER ============ -->
+<div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+  <ul class="drawer-links">
+    <li><a href="about.html">關於我</a></li>
+    <li><a href="projects.html">專案</a></li>
+    <li><a href="photography.html">攝影</a></li>
+    <li><a href="illustration.html">插畫</a></li>
+    <li><a href="blog.html">部落格</a></li>
+    <li><a href="books.html">書櫃</a></li>
+  </ul>
+</div>
+<div class="nav-overlay" id="nav-overlay"></div>
+
+<!-- 💡 這一頁的橫幅：換掉 header-projects.jpg 就可以 -->
+<figure class="page-banner"><div class="page-banner-in"><img src="../header-projects.jpg" alt=""></div></figure>
+
+<header class="page-header" data-n="02" data-v="做過的事">
+  <div class="container">
+    <p class="eyebrow">Collection No. 02</p>
+    <h1>專案</h1>
+    <p class="lede">設計、製作並完成的東西 — 委託案、個人實驗，以及介於兩者之間的一切。</p>
+  </div>
+</header>
+
+<div class="container">
+  <div class="filter-row" role="group" aria-label="依類型篩選專案">
+    <button class="filter-btn is-active" data-filter="all">全部</button>
+    <button class="filter-btn" data-filter="web">網站</button>
+    <button class="filter-btn" data-filter="branding">品牌</button>
+    <button class="filter-btn" data-filter="product">產品</button>
+    <button class="filter-btn" data-filter="experiment">實驗</button>
+  </div>
+
+  <div class="gallery-grid">
+
+    <article class="index-card" data-tags="web,product">
+      <span class="archive-no">No. 021</span>
+      <div class="thumb" style="--ar:4/3;"><span>4:3 — 封面圖</span></div>
+      <div class="meta"><h3>專案標題一</h3></div>
+      <p class="desc">用一句話說明專案內容和你的角色 — 解決了什麼問題、為誰而做。</p>
+      <div class="tag-row"><span class="tag">網站</span><span class="tag">2025</span></div>
+    </article>
+
+    <article class="index-card" data-tags="branding">
+      <span class="archive-no">No. 019</span>
+      <div class="thumb" style="--ar:1/1;"><span>1:1 — 封面圖</span></div>
+      <div class="meta"><h3>專案標題二</h3></div>
+      <p class="desc">為［客戶］設計的識別系統 — 標誌、字體與簡單的使用規範。</p>
+      <div class="tag-row"><span class="tag">品牌</span><span class="tag">2025</span></div>
+    </article>
+
+    <article class="index-card" data-tags="product,web">
+      <span class="archive-no">No. 016</span>
+      <div class="thumb" style="--ar:3/4;"><span>3:4 — 封面圖</span></div>
+      <div class="meta"><h3>專案標題三</h3></div>
+      <p class="desc">產品設計 — 從最初的草圖到上線的介面。</p>
+      <div class="tag-row"><span class="tag">產品</span><span class="tag">2024</span></div>
+    </article>
+
+    <article class="index-card" data-tags="experiment">
+      <span class="archive-no">No. 013</span>
+      <div class="thumb" style="--ar:4/3;"><span>4:3 — 封面圖</span></div>
+      <div class="meta"><h3>專案標題四</h3></div>
+      <p class="desc">一個週末的小實驗，後來變成值得留下的作品。</p>
+      <div class="tag-row"><span class="tag">實驗</span><span class="tag">2024</span></div>
+    </article>
+
+    <article class="index-card" data-tags="web">
+      <span class="archive-no">No. 011</span>
+      <div class="thumb" style="--ar:1/1;"><span>1:1 — 封面圖</span></div>
+      <div class="meta"><h3>專案標題五</h3></div>
+      <p class="desc">為［客戶］重新設計網站，重視清楚易讀勝過裝飾。</p>
+      <div class="tag-row"><span class="tag">網站</span><span class="tag">2023</span></div>
+    </article>
+
+    <article class="index-card" data-tags="branding,product">
+      <span class="archive-no">No. 008</span>
+      <div class="thumb" style="--ar:3/4;"><span>3:4 — 封面圖</span></div>
+      <div class="meta"><h3>專案標題六</h3></div>
+      <p class="desc">為一個小型獨立品牌設計包裝與品牌形象。</p>
+      <div class="tag-row"><span class="tag">品牌</span><span class="tag">2023</span></div>
+    </article>
+
+  </div>
+</div>
+
+<footer class="site-footer section-brown">
+  <div class="container">
+    <p>© 2026 YunYan Xu</p>
+    <div class="footer-links">
+      <a href="mailto:you@example.com">電子郵件</a>
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+</body>
+</html>

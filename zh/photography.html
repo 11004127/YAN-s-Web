@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#FFFFFF">
+<title>攝影 — YunYan Xu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../main.css">
+<link rel="alternate" hreflang="en" href="../photography.html">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ NAVIGATION ============ -->
+<!-- 💡 注意這裡加上了 nav-inner，確保內頁的導覽列預設就是白底深色字 -->
+<nav class="nav nav-inner" id="main-nav">
+  <a href="index.html" class="nav-logo">YunYan Xu</a>
+  <ul class="nav-links">
+    <li><a href="about.html">關於我</a></li>
+    <li><a href="projects.html">專案</a></li>
+    <li><a href="photography.html">攝影</a></li>
+    <li><a href="illustration.html">插畫</a></li>
+    <li><a href="blog.html">部落格</a></li>
+    <li><a href="books.html">書櫃</a></li>
+  </ul>
+  <div class="lang-switch"><a href="../photography.html" lang="en" hreflang="en">EN</a><i>/</i><span aria-current="true">中</span></div>
+  <button class="nav-toggle" id="nav-toggle" aria-label="開啟選單" aria-expanded="false">
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+  </button>
+</nav>
+
+<!-- ============ MOBILE DRAWER ============ -->
+<div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+  <ul class="drawer-links">
+    <li><a href="about.html">關於我</a></li>
+    <li><a href="projects.html">專案</a></li>
+    <li><a href="photography.html">攝影</a></li>
+    <li><a href="illustration.html">插畫</a></li>
+    <li><a href="blog.html">部落格</a></li>
+    <li><a href="books.html">書櫃</a></li>
+  </ul>
+</div>
+<div class="nav-overlay" id="nav-overlay"></div>
+
+<!-- 💡 這一頁的橫幅：換掉 header-photography.jpg 就可以 -->
+<figure class="page-banner"><div class="page-banner-in"><img src="../header-photography.jpg" alt=""></div></figure>
+
+<header class="page-header" data-n="03" data-v="光與日常">
+  <div class="container">
+    <p class="eyebrow">Collection No. 03</p>
+    <h1>攝影</h1>
+    <p class="lede">因為光線、構圖或那個瞬間而留下的畫面，大致依主題整理 — 請換成你自己的照片。</p>
+  </div>
+</header>
+
+<div class="container">
+  <div class="filter-row" role="group" aria-label="依主題篩選照片">
+    <button class="filter-btn is-active" data-filter="all">全部</button>
+    <button class="filter-btn" data-filter="street">街拍</button>
+    <button class="filter-btn" data-filter="landscape">風景</button>
+    <button class="filter-btn" data-filter="portrait">人像</button>
+    <button class="filter-btn" data-filter="film">底片</button>
+  </div>
+
+  <div class="gallery-grid">
+
+    <article class="index-card" data-tags="street,film">
+      <span class="archive-no">No. 112</span>
+      <div class="thumb" style="--ar:3/4;"><span>3:4 — 照片</span></div>
+      <div class="meta"><h3>無題，城市</h3></div>
+      <p class="desc">使用［相機／底片］拍攝，［年份］。寫一句關於地點和時間的話。</p>
+      <div class="tag-row"><span class="tag">街拍</span><span class="tag">底片</span></div>
+    </article>
+
+    <article class="index-card" data-tags="landscape">
+      <span class="archive-no">No. 107</span>
+      <div class="thumb" style="--ar:4/3;"><span>4:3 — 照片</span></div>
+      <div class="meta"><h3>無題，海岸線</h3></div>
+      <p class="desc">簡短的說明 — 地點、光線，或留下這張照片的原因。</p>
+      <div class="tag-row"><span class="tag">風景</span></div>
+    </article>
+
+    <article class="index-card" data-tags="portrait,film">
+      <span class="archive-no">No. 103</span>
+      <div class="thumb" style="--ar:1/1;"><span>1:1 — 照片</span></div>
+      <div class="meta"><h3>無題，人像</h3></div>
+      <p class="desc">簡單記下拍攝對象與場景。</p>
+      <div class="tag-row"><span class="tag">人像</span><span class="tag">底片</span></div>
+    </article>
+
+    <article class="index-card" data-tags="street">
+      <span class="archive-no">No. 098</span>
+      <div class="thumb" style="--ar:3/4;"><span>3:4 — 照片</span></div>
+      <div class="meta"><h3>無題，市場街</h3></div>
+      <p class="desc">這裡放一段簡短的說明。</p>
+      <div class="tag-row"><span class="tag">街拍</span></div>
+    </article>
+
+    <article class="index-card" data-tags="landscape,film">
+      <span class="archive-no">No. 091</span>
+      <div class="thumb" style="--ar:4/3;"><span>4:3 — 照片</span></div>
+      <div class="meta"><h3>無題，山</h3></div>
+      <p class="desc">健行時拍的，［年份］。請換成真正的筆記。</p>
+      <div class="tag-row"><span class="tag">風景</span><span class="tag">底片</span></div>
+    </article>
+
+    <article class="index-card" data-tags="portrait">
+      <span class="archive-no">No. 084</span>
+      <div class="thumb" style="--ar:3/4;"><span>3:4 — 照片</span></div>
+      <div class="meta"><h3>無題，朋友</h3></div>
+      <p class="desc">這裡放一段簡短的說明。</p>
+      <div class="tag-row"><span class="tag">人像</span></div>
+    </article>
+
+  </div>
+</div>
+
+<footer class="site-footer section-brown">
+  <div class="container">
+    <p>© 2026 YunYan Xu</p>
+    <div class="footer-links">
+      <a href="mailto:you@example.com">電子郵件</a>
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+</body>
+</html>
