@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#FFFFFF">
+<title>Photography — YunYan Xu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="main.css">
+<link rel="alternate" hreflang="zh-Hant" href="zh/photography.html">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ NAVIGATION ============ -->
+<!-- 💡 注意這裡加上了 nav-inner，確保內頁的導覽列預設就是白底深色字 -->
+<nav class="nav nav-inner" id="main-nav">
+  <a href="index.html" class="nav-logo">YunYan Xu</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="photography.html">Photography</a></li>
+    <li><a href="illustration.html">Illustration</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="books.html">Bookshelf</a></li>
+  </ul>
+  <div class="lang-switch"><span aria-current="true">EN</span><i>/</i><a href="zh/photography.html" lang="zh-Hant" hreflang="zh-Hant">中</a></div>
+  <button class="nav-toggle" id="nav-toggle" aria-label="開啟選單" aria-expanded="false">
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+  </button>
+</nav>
+
+<!-- ============ MOBILE DRAWER ============ -->
+<div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+  <ul class="drawer-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="photography.html">Photography</a></li>
+    <li><a href="illustration.html">Illustration</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="books.html">Bookshelf</a></li>
+  </ul>
+</div>
+<div class="nav-overlay" id="nav-overlay"></div>
+
+<!-- 💡 這一頁的橫幅：換掉 header-photography.jpg 就可以 -->
+<figure class="page-banner"><div class="page-banner-in"><img src="header-photography.jpg" alt=""></div></figure>
+
+<header class="page-header" data-n="03" data-v="寫真">
+  <div class="container">
+    <p class="eyebrow">Collection No. 03</p>
+    <h1>Photography</h1>
+    <p class="lede">Frames kept for the light, the composition, or the moment. Organized loosely by subject — replace with your own shots.</p>
+  </div>
+</header>
+
+<div class="container">
+  <div class="filter-row" role="group" aria-label="Filter photos by subject">
+    <button class="filter-btn is-active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="street">Street</button>
+    <button class="filter-btn" data-filter="landscape">Landscape</button>
+    <button class="filter-btn" data-filter="portrait">Portrait</button>
+    <button class="filter-btn" data-filter="film">Film</button>
+  </div>
+
+  <div class="gallery-grid">
+
+    <article class="index-card" data-tags="street,film">
+      <span class="archive-no">No. 112</span>
+      <div class="thumb" style="--ar:3/4;"><span>3:4 — photo</span></div>
+      <div class="meta"><h3>Untitled, City</h3></div>
+      <p class="desc">Shot on [camera/film], [year]. A line about where and when.</p>
+      <div class="tag-row"><span class="tag">Street</span><span class="tag">Film</span></div>
+    </article>
+
+    <article class="index-card" data-tags="landscape">
+      <span class="archive-no">No. 107</span>
+      <div class="thumb" style="--ar:4/3;"><span>4:3 — photo</span></div>
+      <div class="meta"><h3>Untitled, Coastline</h3></div>
+      <p class="desc">A short caption — location, light, or the reason you kept it.</p>
+      <div class="tag-row"><span class="tag">Landscape</span></div>
+    </article>
+
+    <article class="index-card" data-tags="portrait,film">
+      <span class="archive-no">No. 103</span>
+      <div class="thumb" style="--ar:1/1;"><span>1:1 — photo</span></div>
+      <div class="meta"><h3>Untitled, Portrait</h3></div>
+      <p class="desc">Subject and setting, briefly noted.</p>
+      <div class="tag-row"><span class="tag">Portrait</span><span class="tag">Film</span></div>
+    </article>
+
+    <article class="index-card" data-tags="street">
+      <span class="archive-no">No. 098</span>
+      <div class="thumb" style="--ar:3/4;"><span>3:4 — photo</span></div>
+      <div class="meta"><h3>Untitled, Market Street</h3></div>
+      <p class="desc">A short caption goes here.</p>
+      <div class="tag-row"><span class="tag">Street</span></div>
+    </article>
+
+    <article class="index-card" data-tags="landscape,film">
+      <span class="archive-no">No. 091</span>
+      <div class="thumb" style="--ar:4/3;"><span>4:3 — photo</span></div>
+      <div class="meta"><h3>Untitled, Mountains</h3></div>
+      <p class="desc">Shot on a hike, [year]. Replace with real notes.</p>
+      <div class="tag-row"><span class="tag">Landscape</span><span class="tag">Film</span></div>
+    </article>
+
+    <article class="index-card" data-tags="portrait">
+      <span class="archive-no">No. 084</span>
+      <div class="thumb" style="--ar:3/4;"><span>3:4 — photo</span></div>
+      <div class="meta"><h3>Untitled, Friend</h3></div>
+      <p class="desc">A short caption goes here.</p>
+      <div class="tag-row"><span class="tag">Portrait</span></div>
+    </article>
+
+  </div>
+</div>
+
+<footer class="site-footer section-brown">
+  <div class="container">
+    <p>© 2026 YunYan Xu — Archive No. 00847</p>
+    <div class="footer-links">
+      <a href="mailto:you@example.com">Email</a>
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#FFFFFF">
+<title>Projects — YunYan Xu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="main.css">
+<link rel="alternate" hreflang="zh-Hant" href="zh/projects.html">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ NAVIGATION ============ -->
+<!-- 💡 注意這裡加上了 nav-inner，確保內頁的導覽列預設就是白底深色字 -->
+<nav class="nav nav-inner" id="main-nav">
+  <a href="index.html" class="nav-logo">YunYan Xu</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="photography.html">Photography</a></li>
+    <li><a href="illustration.html">Illustration</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="books.html">Bookshelf</a></li>
+  </ul>
+  <div class="lang-switch"><span aria-current="true">EN</span><i>/</i><a href="zh/projects.html" lang="zh-Hant" hreflang="zh-Hant">中</a></div>
+  <button class="nav-toggle" id="nav-toggle" aria-label="開啟選單" aria-expanded="false">
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+  </button>
+</nav>
+
+<!-- ============ MOBILE DRAWER ============ -->
+<div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+  <ul class="drawer-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="photography.html">Photography</a></li>
+    <li><a href="illustration.html">Illustration</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="books.html">Bookshelf</a></li>
+  </ul>
+</div>
+<div class="nav-overlay" id="nav-overlay"></div>
+
+<!-- 💡 這一頁的橫幅：換掉 header-projects.jpg 就可以 -->
+<figure class="page-banner"><div class="page-banner-in"><img src="header-projects.jpg" alt=""></div></figure>
+
+<header class="page-header" data-n="02" data-v="作品集">
+  <div class="container">
+    <p class="eyebrow">Collection No. 02</p>
+    <h1>Projects</h1>
+    <p class="lede">Things designed, built, and shipped — client work, personal experiments, and everything in between.</p>
+  </div>
+</header>
+
+<div class="container">
+  <div class="filter-row" role="group" aria-label="Filter projects by type">
+    <button class="filter-btn is-active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="web">Web</button>
+    <button class="filter-btn" data-filter="branding">Branding</button>
+    <button class="filter-btn" data-filter="product">Product</button>
+    <button class="filter-btn" data-filter="experiment">Experiments</button>
+  </div>
+
+  <div class="gallery-grid">
+
+    <article class="index-card" data-tags="web,product">
+      <span class="archive-no">No. 021</span>
+      <div class="thumb" style="--ar:4/3;"><span>4:3 — cover image</span></div>
+      <div class="meta"><h3>Project Title One</h3></div>
+      <p class="desc">A short line on the brief and your role — what problem it solved and for whom.</p>
+      <div class="tag-row"><span class="tag">Web</span><span class="tag">2025</span></div>
+    </article>
+
+    <article class="index-card" data-tags="branding">
+      <span class="archive-no">No. 019</span>
+      <div class="thumb" style="--ar:1/1;"><span>1:1 — cover image</span></div>
+      <div class="meta"><h3>Project Title Two</h3></div>
+      <p class="desc">Identity system for [client] — logo, type, and a small set of usage rules.</p>
+      <div class="tag-row"><span class="tag">Branding</span><span class="tag">2025</span></div>
+    </article>
+
+    <article class="index-card" data-tags="product,web">
+      <span class="archive-no">No. 016</span>
+      <div class="thumb" style="--ar:3/4;"><span>3:4 — cover image</span></div>
+      <div class="meta"><h3>Project Title Three</h3></div>
+      <p class="desc">Product design work — from early sketches to the shipped interface.</p>
+      <div class="tag-row"><span class="tag">Product</span><span class="tag">2024</span></div>
+    </article>
+
+    <article class="index-card" data-tags="experiment">
+      <span class="archive-no">No. 013</span>
+      <div class="thumb" style="--ar:4/3;"><span>4:3 — cover image</span></div>
+      <div class="meta"><h3>Project Title Four</h3></div>
+      <p class="desc">A weekend experiment that turned into something worth keeping.</p>
+      <div class="tag-row"><span class="tag">Experiment</span><span class="tag">2024</span></div>
+    </article>
+
+    <article class="index-card" data-tags="web">
+      <span class="archive-no">No. 011</span>
+      <div class="thumb" style="--ar:1/1;"><span>1:1 — cover image</span></div>
+      <div class="meta"><h3>Project Title Five</h3></div>
+      <p class="desc">Site redesign for [client], focused on clarity over decoration.</p>
+      <div class="tag-row"><span class="tag">Web</span><span class="tag">2023</span></div>
+    </article>
+
+    <article class="index-card" data-tags="branding,product">
+      <span class="archive-no">No. 008</span>
+      <div class="thumb" style="--ar:3/4;"><span>3:4 — cover image</span></div>
+      <div class="meta"><h3>Project Title Six</h3></div>
+      <p class="desc">Packaging and brand work for a small independent label.</p>
+      <div class="tag-row"><span class="tag">Branding</span><span class="tag">2023</span></div>
+    </article>
+
+  </div>
+</div>
+
+<footer class="site-footer section-brown">
+  <div class="container">
+    <p>© 2026 YunYan Xu — Archive No. 00847</p>
+    <div class="footer-links">
+      <a href="mailto:you@example.com">Email</a>
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
