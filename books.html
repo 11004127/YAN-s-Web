@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#FFFFFF">
-<title>Bookshelf — YunYan Xu</title>
+<title>書櫃 — YunYan Xu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="main.css">
-<link rel="alternate" hreflang="zh-Hant" href="zh/books.html">
+<link rel="stylesheet" href="../main.css">
+<link rel="alternate" hreflang="en" href="../books.html">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -22,14 +23,14 @@
 <nav class="nav nav-inner" id="main-nav">
   <a href="index.html" class="nav-logo">YunYan Xu</a>
   <ul class="nav-links">
-    <li><a href="about.html">About</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="photography.html">Photography</a></li>
-    <li><a href="illustration.html">Illustration</a></li>
-    <li><a href="blog.html">Blog</a></li>
-    <li><a href="books.html">Bookshelf</a></li>
+    <li><a href="about.html">關於我</a></li>
+    <li><a href="projects.html">專案</a></li>
+    <li><a href="photography.html">攝影</a></li>
+    <li><a href="illustration.html">插畫</a></li>
+    <li><a href="blog.html">部落格</a></li>
+    <li><a href="books.html">書櫃</a></li>
   </ul>
-  <div class="lang-switch"><span aria-current="true">EN</span><i>/</i><a href="zh/books.html" lang="zh-Hant" hreflang="zh-Hant">中</a></div>
+  <div class="lang-switch"><a href="../books.html" lang="en" hreflang="en">EN</a><i>/</i><span aria-current="true">中</span></div>
   <button class="nav-toggle" id="nav-toggle" aria-label="開啟選單" aria-expanded="false">
     <span class="burger-line"></span>
     <span class="burger-line"></span>
@@ -40,46 +41,46 @@
 <!-- ============ MOBILE DRAWER ============ -->
 <div class="nav-drawer" id="nav-drawer" aria-hidden="true">
   <ul class="drawer-links">
-    <li><a href="about.html">About</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="photography.html">Photography</a></li>
-    <li><a href="illustration.html">Illustration</a></li>
-    <li><a href="blog.html">Blog</a></li>
-    <li><a href="books.html">Bookshelf</a></li>
+    <li><a href="about.html">關於我</a></li>
+    <li><a href="projects.html">專案</a></li>
+    <li><a href="photography.html">攝影</a></li>
+    <li><a href="illustration.html">插畫</a></li>
+    <li><a href="blog.html">部落格</a></li>
+    <li><a href="books.html">書櫃</a></li>
   </ul>
 </div>
 <div class="nav-overlay" id="nav-overlay"></div>
 
-<header class="page-header" data-n="06" data-v="書櫃">
+<header class="page-header" data-n="06" data-v="讀過的書">
   <div class="container">
     <p class="eyebrow">Collection No. 06</p>
-    <h1>Bookshelf</h1>
-    <p class="lede">Every book I have finished, shelved by year or by genre. Hover over a spine to see the cover and a few words about it.</p>
+    <h1>書櫃</h1>
+    <p class="lede">讀完的書都放在這裡，可以依讀完的年份或分類排上書架。把滑鼠移到書背上，就能看到封面和幾句簡介。</p>
   </div>
 </header>
 
 <div class="container">
   <section class="shelf-stats">
-    <p class="shelf-total"><b id="book-count">0</b>books read so far</p>
+    <p class="shelf-total"><b id="book-count">0</b>目前讀了這麼多本</p>
     <ul class="shelf-years" id="book-years"></ul>
-    <div class="shelf-view" role="group" aria-label="Sort"><button type="button" data-view="year">By year</button><button type="button" data-view="category">By genre</button></div>
+    <div class="shelf-view" role="group" aria-label="排列方式"><button type="button" data-view="year">依年份</button><button type="button" data-view="category">依分類</button></div>
   </section>
-  <section class="bookshelf" id="bookshelf" data-base=""></section>
+  <section class="bookshelf" id="bookshelf" data-base="../"></section>
 </div>
 
 <footer class="site-footer section-brown">
   <div class="container">
-    <p>© 2026 YunYan Xu — Archive No. 00847</p>
+    <p>© 2026 YunYan Xu</p>
     <div class="footer-links">
-      <a href="mailto:you@example.com">Email</a>
+      <a href="mailto:you@example.com">電子郵件</a>
       <a href="#">Instagram</a>
       <a href="#">LinkedIn</a>
     </div>
   </div>
 </footer>
 
-<script src="books-data.js"></script>
-<script src="books.js"></script>
-<script src="main.js"></script>
+<script src="../books-data.js"></script>
+<script src="../books.js"></script>
+<script src="../main.js"></script>
 </body>
 </html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#FFFFFF">
+<title>Blog — YunYan Xu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="main.css">
+<link rel="alternate" hreflang="zh-Hant" href="zh/blog.html">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ NAVIGATION ============ -->
+<!-- 💡 注意這裡加上了 nav-inner，確保內頁的導覽列預設就是白底深色字 -->
+<nav class="nav nav-inner" id="main-nav">
+  <a href="index.html" class="nav-logo">YunYan Xu</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="photography.html">Photography</a></li>
+    <li><a href="illustration.html">Illustration</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="books.html">Bookshelf</a></li>
+  </ul>
+  <div class="lang-switch"><span aria-current="true">EN</span><i>/</i><a href="zh/blog.html" lang="zh-Hant" hreflang="zh-Hant">中</a></div>
+  <button class="nav-toggle" id="nav-toggle" aria-label="開啟選單" aria-expanded="false">
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+  </button>
+</nav>
+
+<!-- ============ MOBILE DRAWER ============ -->
+<div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+  <ul class="drawer-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="photography.html">Photography</a></li>
+    <li><a href="illustration.html">Illustration</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="books.html">Bookshelf</a></li>
+  </ul>
+</div>
+<div class="nav-overlay" id="nav-overlay"></div>
+
+<!-- 💡 這一頁的橫幅：換掉 header-blog.jpg 就可以 -->
+<figure class="page-banner"><div class="page-banner-in"><img src="header-blog.jpg" alt=""></div></figure>
+
+<header class="page-header" data-n="05" data-v="日記">
+  <div class="container">
+    <p class="eyebrow">Collection No. 05</p>
+    <h1>Blog</h1>
+    <p class="lede">Not a portfolio piece — more like the inside of a mood board. The colors, references, and small opinions that shape everything else here.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <section style="padding-top: 2rem;">
+    <p class="eyebrow">Palette I keep coming back to</p>
+    <div class="swatch-row">
+      <div class="swatch"><div class="chip" style="background:#0032A0;"></div><span class="label">#0032A0</span></div>
+      <div class="swatch"><div class="chip" style="background:#14140F;"></div><span class="label">#14140F</span></div>
+      <div class="swatch"><div class="chip" style="background:#FAFAF6; border-color:#DEDED2;"></div><span class="label">#FAFAF6</span></div>
+      <div class="swatch"><div class="chip" style="background:#EFE4CB;"></div><span class="label">#EFE4CB</span></div>
+      <div class="swatch"><div class="chip" style="background:#8B8B7A;"></div><span class="label">#8B8B7A</span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">References</p>
+    <div class="mood-grid">
+      <article class="index-card">
+        <span class="archive-no">Ref. 01</span>
+        <div class="thumb" style="--ar:4/5;"><span>reference image</span></div>
+        <h3 style="font-size:0.95rem;">Reference name</h3>
+        <p class="desc" style="font-size:0.82rem;">Why it stuck — a photographer, a font, a building.</p>
+      </article>
+      <article class="index-card">
+        <span class="archive-no">Ref. 02</span>
+        <div class="thumb" style="--ar:1/1;"><span>reference image</span></div>
+        <h3 style="font-size:0.95rem;">Reference name</h3>
+        <p class="desc" style="font-size:0.82rem;">A short note on what it taught you.</p>
+      </article>
+      <article class="index-card">
+        <span class="archive-no">Ref. 03</span>
+        <div class="thumb" style="--ar:4/5;"><span>reference image</span></div>
+        <h3 style="font-size:0.95rem;">Reference name</h3>
+        <p class="desc" style="font-size:0.82rem;">A short note on what it taught you.</p>
+      </article>
+      <article class="index-card">
+        <span class="archive-no">Ref. 04</span>
+        <div class="thumb" style="--ar:1/1;"><span>reference image</span></div>
+        <h3 style="font-size:0.95rem;">Reference name</h3>
+        <p class="desc" style="font-size:0.82rem;">A short note on what it taught you.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Small opinions</p>
+    <ul class="notes-list">
+      <li>Serifs for anything that wants to be read slowly.</li>
+      <li>One bold color, everywhere else quiet.</li>
+      <li>Replace this with an actual opinion you hold about design, or anything else.</li>
+      <li>Grain over gradients, always.</li>
+    </ul>
+  </section>
+
+</div>
+
+<footer class="site-footer section-brown">
+  <div class="container">
+    <p>© 2026 YunYan Xu — Archive No. 00847</p>
+    <div class="footer-links">
+      <a href="mailto:you@example.com">Email</a>
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

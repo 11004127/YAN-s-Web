@@ -1,195 +1,424 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#FFFFFF">
-<title>YunYan Xu — The Archive</title>
-<meta name="description" content="A personal archive of work: CV, projects, photography, illustration, and blog.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="main.css">
-<link rel="alternate" hreflang="zh-Hant" href="zh/index.html">
+<meta name="robots" content="noindex, nofollow">
+<title>書櫃後台 — YunYan Xu</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root { --ink:#4A4E52; --soft:#7A7F84; --stone:#A9AEB2; --line:#E3E5E6; --bg:#FBFBF9; --accent:#5B7290; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif; font-size:14px; line-height:1.7; }
+  header { padding:2rem clamp(1rem,4vw,3rem) 1rem; display:flex; flex-wrap:wrap; align-items:flex-end; gap:1rem; border-bottom:1px dashed var(--line); }
+  header h1 { margin:0; font-weight:400; font-size:1.4rem; letter-spacing:.2em; }
+  header p { margin:0; color:var(--soft); font-size:.8rem; }
+  header .actions { margin-left:auto; display:flex; gap:.5rem; flex-wrap:wrap; }
+  main { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr); gap:2.5rem; padding:2rem clamp(1rem,4vw,3rem) 4rem; }
+  @media (max-width:900px){ main{ grid-template-columns:1fr; } }
+  h2 { font-weight:400; font-size:.8rem; letter-spacing:.3em; color:var(--soft); margin:0 0 1rem; }
+  button, .btn { font:inherit; font-size:.8rem; letter-spacing:.08em; padding:.5rem 1rem; border:1px solid var(--ink); background:#fff; color:var(--ink); cursor:pointer; }
+  button.primary { background:var(--ink); color:#fff; }
+  button.ghost { border-color:var(--line); }
+  button.small { padding:.2rem .55rem; font-size:.72rem; border-color:var(--line); }
+  button:hover { border-color:var(--accent); }
+  .notice { margin:0 clamp(1rem,4vw,3rem); margin-top:1rem; padding:.7rem 1rem; border-left:2px solid var(--accent); background:#fff; font-size:.82rem; display:none; }
+  .notice.show { display:block; }
+  /* list */
+  .stat { display:flex; gap:2rem; align-items:baseline; margin-bottom:1rem; }
+  .stat b { font-size:2.6rem; font-weight:300; }
+  .mini-shelf { display:flex; flex-wrap:wrap; align-items:flex-end; gap:4px; padding:0 .4rem; border-bottom:2px solid var(--ink); min-height:120px; margin-bottom:1.5rem; }
+  .mini-shelf span { display:block; width:22px; background:var(--c); background-size:cover; background-position:center; border:1px solid rgba(0,0,0,.08); cursor:pointer; }
+  .mini-shelf span.sel { outline:2px solid var(--accent); }
+  table { width:100%; border-collapse:collapse; }
+  td, th { text-align:left; padding:.55rem .4rem; border-bottom:1px solid var(--line); vertical-align:middle; font-weight:400; }
+  th { font-size:.72rem; letter-spacing:.15em; color:var(--stone); }
+  td.thumb { width:44px; } td.thumb div { width:34px; height:48px; background:var(--c); background-size:cover; background-position:center; border:1px solid var(--line); }
+  td.t strong { font-weight:500; display:block; } td.t small { color:var(--soft); }
+  td.ops { white-space:nowrap; text-align:right; }
+  tr.editing td { background:#F2F4F4; }
+  /* form */
+  form { background:#fff; border:1px solid var(--line); padding:1.5rem; position:sticky; top:1rem; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
+  label { display:block; font-size:.75rem; letter-spacing:.08em; color:var(--soft); margin-bottom:.9rem; }
+  label em { font-style:normal; color:#C27C74; }
+  input[type=text], input[type=number], select, textarea { display:block; width:100%; margin-top:.3rem; font:inherit; font-size:.88rem; color:var(--ink); padding:.45rem .55rem; border:1px solid var(--line); background:#fff; }
+  textarea { min-height:70px; resize:vertical; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--accent); }
+  .imgs { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; margin-bottom:1rem; }
+  .drop { border:1px dashed var(--stone); min-height:170px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.4rem; text-align:center; padding:.6rem; cursor:pointer; position:relative; font-size:.75rem; color:var(--soft); }
+  .drop.over { border-color:var(--accent); background:#F2F4F4; }
+  .drop img { max-height:150px; max-width:100%; display:block; }
+  .drop input { display:none; }
+  .drop .clear { position:absolute; top:4px; right:4px; }
+  .form-actions { display:flex; gap:.5rem; justify-content:flex-end; margin-top:.5rem; }
+  details { margin-top:2rem; } summary { cursor:pointer; font-size:.8rem; letter-spacing:.2em; color:var(--soft); }
+  .cats td input { margin:0; }
+  .help { font-size:.8rem; color:var(--soft); background:#fff; border:1px solid var(--line); padding:1rem 1.2rem; margin-top:2rem; }
+  .help ol { margin:.4rem 0 0; padding-left:1.2rem; }
+  .color { display:flex; align-items:center; gap:.5rem; margin-top:.3rem; }
+  .color input { width:44px; height:30px; padding:0; border:1px solid var(--line); }
+</style>
 </head>
-<body class="home">
-<div class="grain" aria-hidden="true"></div>
+<body>
 
-<!-- ============ NAVIGATION ============ -->
-<nav class="nav nav-inner" id="main-nav">
-  <a href="index.html" class="nav-logo">YunYan Xu</a>
-  <ul class="nav-links">
-    <li><a href="about.html">About</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="photography.html">Photography</a></li>
-    <li><a href="illustration.html">Illustration</a></li>
-    <li><a href="blog.html">Blog</a></li>
-    <li><a href="books.html">Bookshelf</a></li>
-  </ul>
-  <!-- 手機版漢堡選單按鈕 -->
-  <div class="lang-switch"><span aria-current="true">EN</span><i>/</i><a href="zh/index.html" lang="zh-Hant" hreflang="zh-Hant">中</a></div>
-  <button class="nav-toggle" id="nav-toggle" aria-label="開啟選單" aria-expanded="false">
-    <span class="burger-line"></span>
-    <span class="burger-line"></span>
-    <span class="burger-line"></span>
-  </button>
-</nav>
-
-<!-- ============ MOBILE DRAWER ============ -->
-<div class="nav-drawer" id="nav-drawer" aria-hidden="true">
-  <ul class="drawer-links">
-    <li><a href="about.html">CV</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="photography.html">Photography</a></li>
-    <li><a href="illustration.html">Illustration</a></li>
-    <li><a href="blog.html">Blog</a></li>
-    <li><a href="books.html">Bookshelf</a></li>
-  </ul>
-</div>
-<div class="nav-overlay" id="nav-overlay"></div>
-
-<!-- ============ COVER BANNER (窄版封面照) ============ -->
-<figure class="pro-banner">
-  <!-- 💡 可以換成任何有氛圍的橫式照片（光影、窗邊、天空、書桌） -->
-  <div class="pro-banner-in"><img src="cover3.jpg" alt=""></div>
-</figure>
-
-<!-- ============ HERO (文字開場：先說你是誰) ============ -->
-<header class="pro-hero" id="top">
-  <div class="pro-hero-text">
-    <p class="ed-tiny">applied mathematics ・ statistics ・ financial mathematics</p>
-    <h1 class="pro-name">YunYan Xu</h1>
-    <p class="pro-role">M.S. student, Institute of Applied Mathematical Sciences<br>National Taiwan University</p>
-    <!-- 💡 一句話自我介紹：請換成你自己的話 -->
-    <p class="pro-intro">I study applied mathematics, with a focus on statistics and financial mathematics, and enjoy turning numbers into clear explanations. Outside of work, I take photos and draw.</p>
-    <p class="ed-links">
-      <a href="about.html" class="more">view cv</a>
-      <a href="projects.html" class="more">projects</a>
-      <a href="mailto:you@example.com" class="more">get in touch</a>
-    </p>
+<header>
+  <div>
+    <h1>書櫃後台</h1>
+    <p>新增、修改讀過的書，完成後按「儲存到網站」。<span id="gh-status"></span></p>
   </div>
-  <figure class="pro-hero-photo">
-    <img src="1.jpg" alt="YunYan Xu 個人照">
-    <span class="ed-circle pro-circle" aria-hidden="true"></span>
-  </figure>
-  <p class="ed-vertical pro-hero-vertical">數學・統計・日常</p>
+  <div class="actions">
+    <button type="button" class="ghost" id="btn-new">＋ 新增一本書</button>
+    <button type="button" class="ghost" id="btn-export">匯出 zip</button>
+    <button type="button" class="primary" id="btn-push">儲存到網站</button>
+  </div>
 </header>
+<div class="notice" id="notice"></div>
 
-<!-- ============ 01 PROFILE (重點經歷) ============ -->
-<section class="ed-section pro-profile" id="about">
-  <div class="ed-num"><span>01</span><i></i><em>profile</em></div>
-  <div class="pro-cols">
-    <div class="pro-col">
-      <p class="pro-col-title">education</p>
-      <div class="pro-entry">
-        <span class="ed-tiny">2025 — 2027</span>
-        <h3>M.S., Applied Mathematical Sciences</h3>
-        <p class="pro-school">National Taiwan University</p>
+<main>
+  <section>
+    <div class="stat"><div><b id="count">0</b> 本</div><div id="by-year" style="color:var(--soft);font-size:.8rem"></div></div>
+    <div class="mini-shelf" id="mini"></div>
+    <h2>所有的書</h2>
+    <table>
+      <thead><tr><th></th><th>書名</th><th>年份</th><th>分類</th><th></th></tr></thead>
+      <tbody id="list"></tbody>
+    </table>
+
+    <details id="cat-box">
+      <summary>管理分類</summary>
+      <table class="cats" style="margin-top:1rem">
+        <thead><tr><th>中文名稱</th><th>英文名稱</th><th>書的數量</th><th></th></tr></thead>
+        <tbody id="cats"></tbody>
+      </table>
+      <div style="margin-top:.8rem"><button type="button" class="small" id="btn-cat">＋ 新增分類</button></div>
+    </details>
+
+    <details id="gh-box">
+      <summary>GitHub 設定</summary>
+      <div class="help" style="margin-top:1rem">
+        <p style="margin:0 0 .8rem">設定一次就好，資料只會存在這台電腦的瀏覽器裡。</p>
+        <label>Repository（帳號/名稱，例如 <code>yunyan/yunyan.github.io</code>）<input type="text" id="gh-repo" placeholder="帳號/repository"></label>
+        <div class="row">
+          <label>Branch<input type="text" id="gh-branch" placeholder="main"></label>
+          <label>網站放在哪個資料夾（放在最外層就留空）<input type="text" id="gh-dir" placeholder="例如 glass"></label>
+        </div>
+        <label>Personal access token<input type="password" id="gh-token" placeholder="github_pat_…"></label>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <button type="button" class="small" id="gh-save">儲存設定並測試連線</button>
+          <button type="button" class="small" id="gh-forget">清除這台電腦上的 token</button>
+        </div>
+        <p id="gh-msg" style="margin:.8rem 0 0"></p>
       </div>
-      <div class="pro-entry">
-        <span class="ed-tiny">2021 — 2025</span>
-        <h3>B.S., Applied Mathematics</h3>
-        <p class="pro-school">National Taitung University</p>
-      </div>
+    </details>
+
+    <div class="help">
+      <strong>怎麼更新網站</strong>
+      <ol>
+        <li>新增或修改書，按「加到書櫃／儲存修改」。</li>
+        <li>全部改好後，按右上角「儲存到網站」。新的書和照片會直接存進 GitHub。</li>
+        <li>大約一到兩分鐘後，網站上的書櫃就會更新。</li>
+      </ol>
+      <p style="margin:.6rem 0 0">還沒儲存到網站的修改會先存在這台電腦的瀏覽器裡，關掉頁面也不會不見。沒有設定 GitHub 時，可以用「匯出 zip」手動更新。</p>
     </div>
-    <div class="pro-col">
-      <p class="pro-col-title">focus</p>
-      <ul class="pro-list">
-        <li>Applied Mathematics</li>
-        <li>Statistics</li>
-        <li>Financial Mathematics</li>
-      </ul>
-    </div>
-    <div class="pro-col">
-      <p class="pro-col-title">teaching &amp; honors</p>
-      <ul class="pro-list">
-        <li>Course Tutor — Calculus, Probability Theory, Statistics</li>
-        <li>Outstanding Course Tutor Award <span class="ed-tiny">×2</span></li>
-        <li>Vice Class Representative</li>
-      </ul>
-    </div>
-  </div>
-  <p class="pro-more"><a href="about.html" class="more">full cv</a></p>
-  <span class="ed-line pro-line" aria-hidden="true"></span>
-</section>
+  </section>
 
-<!-- ============ 02 PROJECTS (精選作品) ============ -->
-<section class="ed-section pro-projects">
-  <div class="ed-num"><span>02</span><i></i><em>projects</em></div>
-  <div class="pro-rows">
-    <a class="pro-row" href="projects.html">
-      <span class="pro-row-no">No. 021</span>
-      <div class="pro-row-thumb"></div>
-      <div class="pro-row-text">
-        <h3>Project Title One</h3>
-        <p>A short line on the brief and your role — what problem it solved and for whom.</p>
-        <p class="ed-tiny">#web　#2025</p>
+  <section>
+    <form id="form" autocomplete="off">
+      <h2 id="form-title">新增一本書</h2>
+      <div class="imgs">
+        <div class="drop" data-kind="cover"><span>封面圖<br>點一下或拖曳照片進來</span><input type="file" accept="image/*"></div>
+        <div class="drop" data-kind="spine"><span>書背圖<br>點一下或拖曳照片進來</span><input type="file" accept="image/*"></div>
       </div>
-      <span class="more">more</span>
-    </a>
-    <a class="pro-row" href="projects.html">
-      <span class="pro-row-no">No. 019</span>
-      <div class="pro-row-thumb"></div>
-      <div class="pro-row-text">
-        <h3>Project Title Two</h3>
-        <p>Identity system for [client] — logo, type, and a small set of usage rules.</p>
-        <p class="ed-tiny">#branding　#2025</p>
+      <label>書名 <em>*</em><input type="text" name="title" required></label>
+      <label>副標題<input type="text" name="subtitle"></label>
+      <div class="row">
+        <label>作者<input type="text" name="author"></label>
+        <label>讀完的年份 <em>*</em><input type="number" name="year" min="1900" max="2100" required></label>
       </div>
-      <span class="more">more</span>
-    </a>
-    <a class="pro-row" href="projects.html">
-      <span class="pro-row-no">No. 016</span>
-      <div class="pro-row-thumb"></div>
-      <div class="pro-row-text">
-        <h3>Project Title Three</h3>
-        <p>Product design work — from early sketches to the shipped interface.</p>
-        <p class="ed-tiny">#product　#2024</p>
+      <div class="row">
+        <label>分類<select name="category"></select></label>
+        <label>書背顏色（沒有書背圖時使用）<span class="color"><input type="color" name="color" value="#C9D3DE"><button type="button" class="small" id="btn-autocolor">自動</button></span></label>
       </div>
-      <span class="more">more</span>
-    </a>
-  </div>
-  <p class="pro-more"><a href="projects.html" class="more">all projects</a></p>
-</section>
+      <label>簡介／心得（中文）<textarea name="note"></textarea></label>
+      <label>英文書名（英文頁顯示，可不填）<input type="text" name="title_en"></label>
+      <label>英文簡介（可不填，沒填會顯示中文）<textarea name="note_en"></textarea></label>
+      <label>ISBN（可不填；沒有封面圖時，網站會用它自動找封面）<input type="text" name="isbn"></label>
+      <div class="form-actions">
+        <button type="button" class="ghost" id="btn-cancel">取消</button>
+        <button type="submit" class="primary" id="btn-save">加到書櫃</button>
+      </div>
+    </form>
+  </section>
+</main>
 
-<!-- ============ 03 PERSONAL (個人興趣，較小) ============ -->
-<section class="ed-section pro-personal">
-  <div class="ed-num"><span>03</span><i></i><em>personal</em></div>
-  <p class="pro-personal-lede">Outside of work — things I make for myself.</p>
-  <div class="pro-personal-grid">
-    <a class="pro-p-item" href="photography.html">
-      <div class="pro-p-thumb"><img src="cover3.jpg" alt="" style="object-position: 25% 55%;"></div>
-      <h3>photography</h3>
-      <p class="ed-tiny">frames from wherever the light was worth stopping for</p>
-    </a>
-    <a class="pro-p-item" href="illustration.html">
-      <div class="pro-p-thumb pro-p-mint"></div>
-      <h3>illustration</h3>
-      <p class="ed-tiny">drawings, sketches, and the odd finished piece</p>
-    </a>
-    <a class="pro-p-item" href="blog.html">
-      <div class="pro-p-thumb pro-p-sand"></div>
-      <h3>blog</h3>
-      <p class="ed-tiny">writing, thoughts, and updates</p>
-    </a>
-    <span class="ed-circle pro-p-circle" aria-hidden="true"></span>
-  </div>
-</section>
+<script src="../books-data.js"></script>
+<script src="jszip.min.js"></script>
+<script>
+(function () {
+  const DRAFT = 'yy-bookshelf-draft-v1';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const palette = ['#C9D3DE', '#E4D9CC', '#D5DCCF', '#E8D4D0', '#D9D4E2', '#CFDCDB', '#E6E0C8', '#D8D2CA'];
+  const uid = () => 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 
-<!-- ============ FOOTER ============ -->
-<footer class="site-footer section-brown">
-  <div class="container">
-    <p>© 2026 YunYan Xu — Archive No. 00847</p>
-    <div class="footer-links">
-      <a href="mailto:you@example.com">Email</a>
-      <a href="#">Instagram</a>
-      <a href="#">LinkedIn</a>
-    </div>
-  </div>
-</footer>
+  /* ---------- 圖片暫存（IndexedDB） ---------- */
+  const idb = new Promise((res, rej) => {
+    const r = indexedDB.open('yy-bookshelf-images', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('img');
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+  const imgPut = (k, v) => idb.then(db => new Promise(r => { const t = db.transaction('img', 'readwrite'); t.objectStore('img').put(v, k); t.oncomplete = r; }));
+  const imgGet = k => idb.then(db => new Promise(r => { const q = db.transaction('img').objectStore('img').get(k); q.onsuccess = () => r(q.result); q.onerror = () => r(null); }));
+  const imgAll = () => idb.then(db => new Promise(r => { const out = {}; const q = db.transaction('img').objectStore('img').openCursor(); q.onsuccess = () => { const c = q.result; if (c) { out[c.key] = c.value; c.continue(); } else r(out); }; }));
+  const imgClear = () => idb.then(db => new Promise(r => { const t = db.transaction('img', 'readwrite'); t.objectStore('img').clear(); t.oncomplete = r; }));
+  const cache = {}; // path -> dataURL（新上傳、尚未匯出的圖）
 
-<script src="main.js"></script>
+  /* ---------- 資料 ---------- */
+  let state;
+  const saved = localStorage.getItem(DRAFT);
+  if (saved) { state = JSON.parse(saved); notice('你有上次還沒儲存到網站的修改，已經幫你載入了。<button type="button" class="small" id="btn-discard" style="margin-left:.6rem">放棄修改，重新讀取網站上的資料</button>'); }
+  else state = { cats: JSON.parse(JSON.stringify(typeof BOOK_CATEGORIES !== 'undefined' ? BOOK_CATEGORIES : [])), books: JSON.parse(JSON.stringify(typeof BOOKS !== 'undefined' ? BOOKS : [])) };
+  state.books.forEach(b => { if (!b.id) b.id = uid(); });
+  const save = () => localStorage.setItem(DRAFT, JSON.stringify(state));
+
+  function notice(html) { const n = $('#notice'); n.innerHTML = html; n.classList.add('show'); }
+  document.addEventListener('click', e => {
+    if (e.target.id === 'btn-discard') { localStorage.removeItem(DRAFT); imgClear().then(() => location.reload()); }
+  });
+
+  const imgURL = p => !p ? '' : (cache[p] || (/^(https?:|data:)/.test(p) ? p : '../' + p));
+  const catName = id => (state.cats.find(c => c.id === id) || {}).zh || '—';
+
+  /* ---------- 畫列表 ---------- */
+  let editing = null;
+  function render() {
+    const books = state.books;
+    $('#count').textContent = books.length;
+    const ys = {}; books.forEach(b => ys[b.year || '—'] = (ys[b.year || '—'] || 0) + 1);
+    $('#by-year').textContent = Object.keys(ys).sort().reverse().map(y => `${y}：${ys[y]} 本`).join('　');
+    const sorted = books.slice().sort((a, b) => (b.year || 0) - (a.year || 0));
+    $('#mini').innerHTML = sorted.map((b, i) => {
+      const bg = b.spine ? `background-image:url('${imgURL(b.spine)}')` : '';
+      return `<span title="${esc(b.title)}" data-id="${b.id}" class="${b.id === editing ? 'sel' : ''}" style="--c:${b.color || palette[books.indexOf(b) % palette.length]};height:${80 + (books.indexOf(b) * 37) % 36}px;${bg}"></span>`;
+    }).join('');
+    $('#list').innerHTML = sorted.map(b => {
+      const bg = b.cover ? `background-image:url('${imgURL(b.cover)}')` : '';
+      return `<tr data-id="${b.id}" class="${b.id === editing ? 'editing' : ''}">
+        <td class="thumb"><div style="--c:${b.color || palette[books.indexOf(b) % palette.length]};${bg}"></div></td>
+        <td class="t"><strong>${esc(b.title)}</strong><small>${esc(b.author || '')}</small></td>
+        <td>${esc(b.year || '')}</td><td>${esc(catName(b.category))}</td>
+        <td class="ops"><button type="button" class="small" data-act="edit">編輯</button> <button type="button" class="small" data-act="del">刪除</button></td>
+      </tr>`;
+    }).join('');
+    $('#form [name=category]').innerHTML = state.cats.map(c => `<option value="${esc(c.id)}">${esc(c.zh)}</option>`).join('') + '<option value="">（未分類）</option>';
+    $('#cats').innerHTML = state.cats.map((c, i) => `<tr data-i="${i}">
+        <td><input type="text" data-f="zh" value="${esc(c.zh)}"></td><td><input type="text" data-f="en" value="${esc(c.en)}"></td>
+        <td>${books.filter(b => b.category === c.id).length}</td>
+        <td class="ops"><button type="button" class="small" data-act="up">↑</button> <button type="button" class="small" data-act="cdel">刪除</button></td></tr>`).join('');
+    if (editing) $('#form [name=category]').value = (state.books.find(b => b.id === editing) || {}).category || '';
+  }
+
+  /* ---------- 表單 ---------- */
+  const form = $('#form');
+  const pending = { cover: undefined, spine: undefined }; // undefined=不變, null=移除, dataURL=新圖
+  function setDrop(kind, url) {
+    const d = form.querySelector(`.drop[data-kind=${kind}]`);
+    const label = kind === 'cover' ? '封面圖' : '書背圖';
+    d.querySelectorAll('img,.clear').forEach(x => x.remove());
+    d.querySelector('span').style.display = url ? 'none' : '';
+    if (url) d.insertAdjacentHTML('afterbegin', `<img src="${url}" alt="${label}"><button type="button" class="small clear" data-kind="${kind}">移除</button>`);
+  }
+  function fill(b) {
+    editing = b ? b.id : null;
+    form.reset();
+    pending.cover = pending.spine = undefined;
+    ['title', 'subtitle', 'author', 'year', 'note', 'title_en', 'note_en', 'isbn'].forEach(k => form[k].value = b && b[k] != null ? b[k] : '');
+    if (!b) form.year.value = new Date().getFullYear();
+    form.color.value = (b && b.color) || palette[state.books.length % palette.length];
+    form.color.dataset.auto = b && b.color ? '' : '1';
+    setDrop('cover', b && b.cover ? imgURL(b.cover) : '');
+    setDrop('spine', b && b.spine ? imgURL(b.spine) : '');
+    $('#form-title').textContent = b ? '編輯：' + b.title : '新增一本書';
+    $('#btn-save').textContent = b ? '儲存修改' : '加到書櫃';
+    render();
+    if (b) form.category.value = b.category || '';
+  }
+  form.color.addEventListener('input', () => form.color.dataset.auto = '');
+  $('#btn-autocolor').addEventListener('click', () => { form.color.dataset.auto = '1'; form.color.value = palette[state.books.length % palette.length]; });
+
+  // 圖片：縮小後轉成 jpg
+  function readImage(file, maxH) {
+    return new Promise((res, rej) => {
+      const fr = new FileReader();
+      fr.onload = () => { const im = new Image(); im.onload = () => {
+        const s = Math.min(1, maxH / im.naturalHeight, 1400 / im.naturalWidth);
+        const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s);
+        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+        res(c.toDataURL('image/jpeg', 0.86));
+      }; im.onerror = rej; im.src = fr.result; };
+      fr.onerror = rej; fr.readAsDataURL(file);
+    });
+  }
+  form.querySelectorAll('.drop').forEach(d => {
+    const kind = d.dataset.kind, input = d.querySelector('input');
+    const take = f => { if (f && f.type.startsWith('image/')) readImage(f, kind === 'cover' ? 900 : 1000).then(u => { pending[kind] = u; setDrop(kind, u); }); };
+    d.addEventListener('click', e => { if (!e.target.closest('.clear')) input.click(); });
+    input.addEventListener('change', () => take(input.files[0]));
+    d.addEventListener('dragover', e => { e.preventDefault(); d.classList.add('over'); });
+    d.addEventListener('dragleave', () => d.classList.remove('over'));
+    d.addEventListener('drop', e => { e.preventDefault(); d.classList.remove('over'); take(e.dataTransfer.files[0]); });
+  });
+  form.addEventListener('click', e => { const c = e.target.closest('.clear'); if (c) { e.stopPropagation(); pending[c.dataset.kind] = null; setDrop(c.dataset.kind, ''); } });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    let b = state.books.find(x => x.id === editing);
+    const isNew = !b;
+    if (isNew) { b = { id: uid() }; state.books.push(b); }
+    ['title', 'subtitle', 'author', 'note', 'title_en', 'note_en', 'isbn', 'category'].forEach(k => { const v = form[k].value.trim(); if (v) b[k] = v; else delete b[k]; });
+    b.year = parseInt(form.year.value, 10) || undefined;
+    if (form.color.dataset.auto) delete b.color; else b.color = form.color.value;
+    for (const kind of ['cover', 'spine']) {
+      if (pending[kind] === null) delete b[kind];
+      else if (pending[kind]) {
+        const path = `books/${b.id}-${kind}-${Date.now().toString(36)}.jpg`;
+        cache[path] = pending[kind]; await imgPut(path, pending[kind]); b[kind] = path;
+      }
+    }
+    save(); fill(null);
+    notice(`已${isNew ? '加入' : '更新'}《${esc(b.title)}》。全部改完後記得按「儲存到網站」。`);
+  });
+  $('#btn-cancel').addEventListener('click', () => fill(null));
+  $('#btn-new').addEventListener('click', () => { fill(null); form.title.focus(); });
+
+  $('#list').addEventListener('click', e => {
+    const tr = e.target.closest('tr'); if (!tr) return;
+    const b = state.books.find(x => x.id === tr.dataset.id);
+    const act = e.target.dataset.act;
+    if (act === 'del') {
+      if (e.target.dataset.sure) { state.books = state.books.filter(x => x !== b); save(); if (editing === b.id) fill(null); else render(); }
+      else { e.target.dataset.sure = '1'; e.target.textContent = '確定刪除？'; setTimeout(() => { e.target.dataset.sure = ''; e.target.textContent = '刪除'; }, 3000); }
+    } else { fill(b); form.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+  $('#mini').addEventListener('click', e => { const s = e.target.closest('span[data-id]'); if (s) fill(state.books.find(x => x.id === s.dataset.id)); });
+
+  /* ---------- 分類 ---------- */
+  $('#cats').addEventListener('input', e => { const tr = e.target.closest('tr'); state.cats[tr.dataset.i][e.target.dataset.f] = e.target.value; save(); });
+  $('#cats').addEventListener('change', render);
+  $('#cats').addEventListener('click', e => {
+    const tr = e.target.closest('tr'); if (!tr) return; const i = +tr.dataset.i;
+    if (e.target.dataset.act === 'up' && i > 0) { [state.cats[i - 1], state.cats[i]] = [state.cats[i], state.cats[i - 1]]; save(); render(); }
+    if (e.target.dataset.act === 'cdel') {
+      if (e.target.dataset.sure) { state.cats.splice(i, 1); save(); render(); }
+      else { e.target.dataset.sure = '1'; e.target.textContent = '確定？（書會變成未分類）'; }
+    }
+  });
+  $('#btn-cat').addEventListener('click', () => { state.cats.push({ id: 'c' + Date.now().toString(36), zh: '新分類', en: 'New genre' }); save(); render(); $('#cat-box').open = true; });
+
+  /* ---------- 匯出 ---------- */
+  function toJS() {
+    const order = ['id', 'title', 'subtitle', 'title_en', 'author', 'year', 'category', 'cover', 'spine', 'color', 'isbn', 'note', 'note_en'];
+    const books = state.books.map(b => { const o = {}; order.forEach(k => { if (b[k] != null && b[k] !== '') o[k] = b[k]; }); return o; });
+    return `/* =========================================================
+   書櫃資料 BOOKSHELF DATA
+   ---------------------------------------------------------
+   這個檔案由後台 admin/index.html 產生（${new Date().toLocaleString('zh-TW')}）。
+   也可以直接手動編輯。
+   ========================================================= */
+const BOOK_CATEGORIES = ${JSON.stringify(state.cats, null, 2)};
+
+const BOOKS = ${JSON.stringify(books, null, 2)};
+`;
+  }
+  $('#btn-export').addEventListener('click', async () => {
+    const zip = new JSZip();
+    zip.file('books-data.js', toJS());
+    const imgs = await imgAll();
+    const used = new Set(state.books.flatMap(b => [b.cover, b.spine]).filter(Boolean));
+    let n = 0;
+    for (const [path, url] of Object.entries(imgs)) if (used.has(path)) { zip.file(path, url.split(',')[1], { base64: true }); n++; }
+    const blob = await zip.generateAsync({ type: 'blob' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'bookshelf-update.zip'; a.click();
+    notice(`已下載 <b>bookshelf-update.zip</b>（${state.books.length} 本書、${n} 張新圖片）。解壓後把 <code>books-data.js</code> 和 <code>books</code> 資料夾覆蓋到網站資料夾就完成了。放上網站後，可以按這裡清掉這台電腦的暫存：<button type="button" class="small" id="btn-discard" style="margin-left:.4rem">清除暫存</button>`);
+  });
+
+
+  /* ---------- GitHub ---------- */
+  const GH = 'yy-bookshelf-github-v1', UP = 'yy-bookshelf-uploaded-v1';
+  let gh = JSON.parse(localStorage.getItem(GH) || '{}');
+  const uploaded = new Set(JSON.parse(localStorage.getItem(UP) || '[]'));
+  const ghPath = p => (gh.dir ? gh.dir.replace(/^\/+|\/+$/g, '') + '/' : '') + p;
+  async function api(path, opt = {}) {
+    const r = await fetch('https://api.github.com/repos/' + gh.repo + path, Object.assign({}, opt, {
+      headers: { 'Authorization': 'Bearer ' + gh.token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' } }));
+    if (!r.ok) { const t = await r.text(); const err = new Error(r.status + ' ' + t.slice(0, 200)); err.status = r.status; throw err; }
+    return r.json();
+  }
+  const ghReady = () => gh.repo && gh.token;
+  function ghStatus() { $('#gh-status').textContent = ghReady() ? `（已連接 ${gh.repo}）` : '（還沒連接 GitHub，請先到左下「GitHub 設定」）'; }
+  $('#gh-repo').value = gh.repo || ''; $('#gh-branch').value = gh.branch || ''; $('#gh-dir').value = gh.dir || ''; $('#gh-token').value = gh.token || '';
+  $('#gh-save').addEventListener('click', async () => {
+    gh = { repo: $('#gh-repo').value.trim().replace(/^https:\/\/github.com\//, '').replace(/\/$/, ''), branch: $('#gh-branch').value.trim() || 'main', dir: $('#gh-dir').value.trim(), token: $('#gh-token').value.trim() };
+    localStorage.setItem(GH, JSON.stringify(gh)); ghStatus();
+    $('#gh-msg').textContent = '連線中…';
+    try {
+      const r = await api('');
+      if (!r.permissions || !r.permissions.push) throw new Error('這個 token 沒有寫入權限');
+      await api('/contents/' + ghPath('books-data.js') + '?ref=' + encodeURIComponent(gh.branch));
+      $('#gh-msg').textContent = '✓ 連線成功，找得到網站的 books-data.js。';
+    } catch (e) {
+      $('#gh-msg').textContent = '✗ 連線失敗：' + (e.status === 401 ? 'token 不對或過期了' : e.status === 404 ? '找不到 repository 或 books-data.js，請檢查名稱、branch 和資料夾' : e.message);
+    }
+  });
+  $('#gh-forget').addEventListener('click', () => { gh.token = ''; $('#gh-token').value = ''; localStorage.setItem(GH, JSON.stringify(gh)); ghStatus(); $('#gh-msg').textContent = '已清除 token。'; });
+
+  // 讀 GitHub 上最新的資料（網站更新會慢一兩分鐘，直接讀 GitHub 比較準）
+  async function loadFromGitHub() {
+    const f = await api('/contents/' + ghPath('books-data.js') + '?ref=' + encodeURIComponent(gh.branch));
+    const code = decodeURIComponent(escape(atob(f.content.replace(/\n/g, ''))));
+    const d = new Function(code + '; return { cats: typeof BOOK_CATEGORIES !== "undefined" ? BOOK_CATEGORIES : [], books: BOOKS };')();
+    return d;
+  }
+
+  $('#btn-push').addEventListener('click', async () => {
+    if (!ghReady()) { $('#gh-box').open = true; $('#gh-box').scrollIntoView({ behavior: 'smooth' }); notice('請先在「GitHub 設定」填好 repository 和 token。'); return; }
+    const btn = $('#btn-push'); btn.disabled = true; btn.textContent = '儲存中…';
+    try {
+      const imgs = await imgAll();
+      const used = new Set(state.books.flatMap(b => [b.cover, b.spine]).filter(Boolean));
+      const files = [{ path: ghPath('books-data.js'), content: toJS(), encoding: 'utf-8' }];
+      for (const [p, url] of Object.entries(imgs)) if (used.has(p) && !uploaded.has(p)) files.push({ path: ghPath(p), content: url.split(',')[1], encoding: 'base64', local: p });
+      const ref = await api('/git/ref/heads/' + encodeURIComponent(gh.branch));
+      const head = await api('/git/commits/' + ref.object.sha);
+      const tree = [];
+      for (const f of files) {
+        const blob = await api('/git/blobs', { method: 'POST', body: JSON.stringify({ content: f.content, encoding: f.encoding }) });
+        tree.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
+      }
+      const t = await api('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: head.tree.sha, tree }) });
+      const c = await api('/git/commits', { method: 'POST', body: JSON.stringify({ message: `更新書櫃（${state.books.length} 本）`, tree: t.sha, parents: [ref.object.sha] }) });
+      await api('/git/refs/heads/' + encodeURIComponent(gh.branch), { method: 'PATCH', body: JSON.stringify({ sha: c.sha }) });
+      files.forEach(f => f.local && uploaded.add(f.local));
+      localStorage.setItem(UP, JSON.stringify([...uploaded]));
+      localStorage.removeItem(DRAFT);
+      notice(`✓ 已儲存到網站（${state.books.length} 本書、${files.length - 1} 張新照片）。大約一到兩分鐘後，網站上的書櫃就會更新。`);
+    } catch (e) {
+      notice('✗ 儲存失敗：' + (e.status === 401 ? 'token 不對或過期了，請到「GitHub 設定」更新。' : e.status === 409 || e.status === 422 ? '網站剛好有其他更新，請重新整理這頁再試一次。' : e.message) + ' 你的修改還在，不會不見。');
+    } finally { btn.disabled = false; btn.textContent = '儲存到網站'; }
+  });
+  ghStatus();
+
+  // 啟動：讀回暫存的圖；沒有草稿而且有連 GitHub 時，讀 GitHub 上最新的資料
+  imgAll().then(async all => {
+    Object.assign(cache, all);
+    if (!saved && ghReady()) {
+      try { const d = await loadFromGitHub(); state = { cats: d.cats, books: d.books }; state.books.forEach(b => { if (!b.id) b.id = uid(); }); }
+      catch (e) { notice('讀不到 GitHub 上的資料，先顯示網站目前的版本。（' + e.message + '）'); }
+    }
+    fill(null);
+  });
+})();
+</script>
 </body>
 </html>

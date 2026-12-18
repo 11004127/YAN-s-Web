@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#FFFFFF">
+<title>Illustration — YunYan Xu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="main.css">
+<link rel="alternate" hreflang="zh-Hant" href="zh/illustration.html">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ NAVIGATION ============ -->
+<!-- 💡 注意這裡加上了 nav-inner，確保內頁的導覽列預設就是白底深色字 -->
+<nav class="nav nav-inner" id="main-nav">
+  <a href="index.html" class="nav-logo">YunYan Xu</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="photography.html">Photography</a></li>
+    <li><a href="illustration.html">Illustration</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="books.html">Bookshelf</a></li>
+  </ul>
+  <div class="lang-switch"><span aria-current="true">EN</span><i>/</i><a href="zh/illustration.html" lang="zh-Hant" hreflang="zh-Hant">中</a></div>
+  <button class="nav-toggle" id="nav-toggle" aria-label="開啟選單" aria-expanded="false">
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+  </button>
+</nav>
+
+<!-- ============ MOBILE DRAWER ============ -->
+<div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+  <ul class="drawer-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="photography.html">Photography</a></li>
+    <li><a href="illustration.html">Illustration</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="books.html">Bookshelf</a></li>
+  </ul>
+</div>
+<div class="nav-overlay" id="nav-overlay"></div>
+
+<!-- 💡 這一頁的橫幅：換掉 header-illustration.jpg 就可以 -->
+<figure class="page-banner"><div class="page-banner-in"><img src="header-illustration.jpg" alt=""></div></figure>
+
+<header class="page-header" data-n="04" data-v="插畫">
+  <div class="container">
+    <p class="eyebrow">Collection No. 04</p>
+    <h1>Illustration</h1>
+    <p class="lede">Drawings made for their own sake, and a few that grew into finished pieces. Replace with your own sketchbook.</p>
+  </div>
+</header>
+
+<div class="container">
+  <div class="filter-row" role="group" aria-label="Filter illustrations by medium">
+    <button class="filter-btn is-active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="digital">Digital</button>
+    <button class="filter-btn" data-filter="ink">Ink</button>
+    <button class="filter-btn" data-filter="sketch">Sketchbook</button>
+  </div>
+
+  <div class="gallery-grid">
+
+    <article class="index-card" data-tags="digital">
+      <span class="archive-no">No. 054</span>
+      <div class="thumb" style="--ar:1/1;"><span>1:1 — illustration</span></div>
+      <div class="meta"><h3>Piece Title One</h3></div>
+      <p class="desc">Made in [tool], [year]. A line on the idea behind it.</p>
+      <div class="tag-row"><span class="tag">Digital</span></div>
+    </article>
+
+    <article class="index-card" data-tags="ink,sketch">
+      <span class="archive-no">No. 049</span>
+      <div class="thumb" style="--ar:3/4;"><span>3:4 — illustration</span></div>
+      <div class="meta"><h3>Piece Title Two</h3></div>
+      <p class="desc">Pen and ink, [year]. Replace with your own note.</p>
+      <div class="tag-row"><span class="tag">Ink</span><span class="tag">Sketchbook</span></div>
+    </article>
+
+    <article class="index-card" data-tags="digital">
+      <span class="archive-no">No. 043</span>
+      <div class="thumb" style="--ar:4/3;"><span>4:3 — illustration</span></div>
+      <div class="meta"><h3>Piece Title Three</h3></div>
+      <p class="desc">A short caption on subject or process.</p>
+      <div class="tag-row"><span class="tag">Digital</span></div>
+    </article>
+
+    <article class="index-card" data-tags="sketch">
+      <span class="archive-no">No. 038</span>
+      <div class="thumb" style="--ar:3/4;"><span>3:4 — illustration</span></div>
+      <div class="meta"><h3>Sketchbook Page</h3></div>
+      <p class="desc">Study from life, [year].</p>
+      <div class="tag-row"><span class="tag">Sketchbook</span></div>
+    </article>
+
+    <article class="index-card" data-tags="ink">
+      <span class="archive-no">No. 031</span>
+      <div class="thumb" style="--ar:1/1;"><span>1:1 — illustration</span></div>
+      <div class="meta"><h3>Piece Title Four</h3></div>
+      <p class="desc">A short caption goes here.</p>
+      <div class="tag-row"><span class="tag">Ink</span></div>
+    </article>
+
+    <article class="index-card" data-tags="digital,sketch">
+      <span class="archive-no">No. 027</span>
+      <div class="thumb" style="--ar:4/3;"><span>4:3 — illustration</span></div>
+      <div class="meta"><h3>Piece Title Five</h3></div>
+      <p class="desc">A short caption goes here.</p>
+      <div class="tag-row"><span class="tag">Digital</span><span class="tag">Sketchbook</span></div>
+    </article>
+
+  </div>
+</div>
+
+<footer class="site-footer section-brown">
+  <div class="container">
+    <p>© 2026 YunYan Xu — Archive No. 00847</p>
+    <div class="footer-links">
+      <a href="mailto:you@example.com">Email</a>
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

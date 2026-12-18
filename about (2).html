@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#FFFFFF">
+<title>About — YunYan Xu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="main.css">
+<link rel="alternate" hreflang="zh-Hant" href="zh/about.html">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ NAVIGATION ============ -->
+<nav class="nav nav-inner" id="main-nav">
+  <a href="index.html" class="nav-logo">YunYan Xu</a>
+  <ul class="nav-links">
+    <!-- 這裡已經改為 About -->
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="photography.html">Photography</a></li>
+    <li><a href="illustration.html">Illustration</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="books.html">Bookshelf</a></li>
+  </ul>
+  <div class="lang-switch"><span aria-current="true">EN</span><i>/</i><a href="zh/about.html" lang="zh-Hant" hreflang="zh-Hant">中</a></div>
+  <button class="nav-toggle" id="nav-toggle" aria-label="開啟選單" aria-expanded="false">
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+  </button>
+</nav>
+
+<!-- ============ MOBILE DRAWER ============ -->
+<div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+  <ul class="drawer-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="photography.html">Photography</a></li>
+    <li><a href="illustration.html">Illustration</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="books.html">Bookshelf</a></li>
+  </ul>
+</div>
+<div class="nav-overlay" id="nav-overlay"></div>
+
+<!-- 💡 這一頁的橫幅：換掉 header-about.jpg 就可以 -->
+<figure class="page-banner"><div class="page-banner-in"><img src="header-about.jpg" alt=""></div></figure>
+
+<header class="page-header" data-n="01" data-v="關於我">
+  <div class="container">
+    <p class="eyebrow">Collection No. 01</p>
+    <h1>About</h1>
+    <p class="lede">A little bit about who I am, where I've worked, and the tools I reach for.</p>
+  </div>
+</header>
+
+<div class="container cv-layout">
+  <div class="cv-main">
+
+    <!-- Bio 區塊 -->
+    <section class="cv-section">
+      <p class="eyebrow">Bio</p>
+      <div style="font-size: 1.15rem; line-height: 1.7; color: var(--ink-soft); margin-top: 1rem; max-width: 60ch;">
+        <p style="margin-bottom: 1.25rem;">Here is where you can write a longer, more personal introduction about yourself. Tell your story, what you're passionate about, and what drives your creative philosophy.</p>
+        <p>You can keep the experience and education sections below to serve as your professional timeline, making this page a perfect hybrid of a personal bio and a resume.</p>
+      </div>
+    </section>
+
+    <!-- 原本的經歷區塊 -->
+    <section class="cv-section">
+    <p class="eyebrow">Experience</p>
+    
+    <!-- 新增的 timeline 容器 -->
+    <div class="timeline">
+      <div class="cv-entry">
+        <!-- 拿掉 <br> 改為單行顯示 -->
+        <span class="when">2027 — Present</span>
+        <div>
+          <h3>Progress Engineer</h3>
+          <span class="place">Taiwan Semiconductor Manufacturing Company, Limited</span>
+          <p>One or two lines on what you actually did — the problem you owned, not just the title. Keep it concrete: what shipped, what changed, what you were responsible for.</p>
+        </div>
+      </div>
+
+      <div class="cv-entry">
+        <span class="when">Past — Present</span>
+        <div>
+          <h3>Student</h3>
+          <span class="place">Taiwan</span>
+          <p>Lifelong learning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- 原本的教育區塊 -->
+    <section class="cv-section">
+      <p class="eyebrow">Education</p>
+      <div class="cv-entry">
+        <span class="when">2025 —<br>2027</span>
+        <div>
+          <h3>M.S, Institute of Applied Mathematical Sciences</h3>
+          <span class="place place-school">National Taiwan University</span>
+          <ul>
+            <li><b>Research Interests: </b>
+              <li>Machine Learning</li>
+              <li>Deep Learning for PDEs</li>
+              <li>Inverse Problems</li>
+            </li>
+            <li><b>Leadership & Experience: </b>
+              <li>Course Tutor for Calculus</li>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <span class="when">2021 —<br>2025</span>
+        <div>
+          <h3>B.S, Department of Applied Mathematics</h3>
+          <span class="place place-school">National Taitung University</span>
+          <ul>
+            <li><b>Concentrations:</b>
+              <li>Applied Mathematics</li>
+              <li>Statistics and Financial Mathematics</li>
+            </li>
+            <li><b>Leadership & Experience: </b>
+              <li>Vice Class Representative</li>
+              <li>Course Tutor for Probability Theory</li>
+              <li>Course Tutor for Statistics</li>
+            </li>
+            <li><b>Honors / Awards: </b>
+              <li class="cv-highlight">Outstanding Course Tutor Award (Received twice)</li>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cv-section">
+      <p class="eyebrow">Skills</p>
+      <div class="skill-cloud">
+        <span class="tag">Design</span>
+        <span class="tag">Front-end</span>
+        <span class="tag">Photography</span>
+        <span class="tag">Illustration</span>
+        <span class="tag">Typography</span>
+        <span class="tag">Art Direction</span>
+        <span class="tag">Figma</span>
+      </div>
+    </section>
+
+  </div>
+
+  <aside class="cv-aside">
+    <div class="index-card">
+      <span class="archive-no">No. 001</span>
+      <h3 style="margin-top:0.5rem;">Contact</h3>
+      <p class="desc">you@example.com<br>Taipei, Taiwan</p>
+      <div class="tag-row">
+        <span class="tag">Email</span>
+        <span class="tag">LinkedIn</span>
+      </div>
+    </div>
+
+    <div class="index-card">
+      <span class="archive-no">No. 002</span>
+      <h3 style="margin-top:0.5rem;">Languages</h3>
+      <p class="desc">
+        Chinese — native
+        <br>
+        Taiwanese — Intermediate
+        <br>
+        English — ???
+        <br>
+        Japanese — Basic
+      </p>
+    </div>
+
+    <div class="index-card">
+      <span class="archive-no">No. 003</span>
+      <h3 style="margin-top:0.5rem;">Available for</h3>
+      <p class="desc">Freelance projects, collaborations, and full-time roles starting [month, year].</p>
+    </div>
+  </aside>
+</div>
+
+<footer class="site-footer section-brown">
+  <div class="container">
+    <p>© 2026 YunYan Xu — Archive No. 00847</p>
+    <div class="footer-links">
+      <a href="mailto:you@example.com">Email</a>
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
